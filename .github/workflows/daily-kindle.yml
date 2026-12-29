@@ -76,3 +76,6 @@ jobs:
         run: |
           echo "::error::gh-pages checkout failed for a reason other than a missing branch; OPDS catalog was NOT republished this run (still serving the previous version)."
           exit 1
+      - name: Clean up old runner files
+        if: always()
+        run: bash .github/scripts/cleanup_runner.sh
